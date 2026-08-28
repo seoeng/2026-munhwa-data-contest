@@ -119,21 +119,14 @@ $$Score_i = w_1 \cdot \widehat{FD}_i + w_2 \cdot \widehat{NB}_i + w_3 \cdot S_{\
 ## 📂 저장소 구조 (Directory Structure)
 
 ```text
-├── data/
-│   ├── raw/                 # 문체부 '지역문화현황통계' 및 공공 원천 데이터 (Git Tracking Excluded)
-│   └── processed/           # H3 격자 매핑 및 전처리 완료 데이터
-├── notebooks/
-│   ├── 01_spatial_grid_and_dbscan.ipynb      # [1단계] H3 Grid 생성, DBSCAN & S_risk 산출
-│   ├── 02_kde_and_association_rules.ipynb   # [2단계] KDE 밀도 분석 및 Apriori 동선 연관 분석
-│   └── 03_pinpoint_store_ranker.ipynb       # [3단계] Score_i 산출 및 ML 기반 랭킹 추천
-├── src/
-│   ├── grid_utils.py        # H3 / S2 spatial indexing 모듈
-│   ├── metrics.py           # S_risk 및 Store Score_i 산출 함수
-│   └── ranker.py            # Learning to Rank 모델 정의
-├── dashboard/               # 지자체 공무원용 대시보드 (Streamlit / Dash)
-├── requirements.txt         # 실행 환경 패키지 목록
-└── README.md
-
+2026-munhwa-data-contest/
+├── .gitignore                    # Git 추적 제외 (pycache, env 등)
+├── config.py                     # [공통] API 키, 가중치, 파일 경로
+├── spatial_analysis.py           # [1단계 공공] H3/S2, DBSCAN, S_risk 산출
+├── private_data_engine.py        # [2단계 민간] KDE 결제밀도(FD_hat), Apriori
+├── store_collector.py            # [3단계-①] 소상공인 API 비가맹점 수집 함수
+├── ranking_engine.py             # [3단계-②] Score_i 계산 & XGBoost Ranker 함수
+└── app.py                        # [Streamlit 메인 대시보드] 지도 시각화 및 UI
 ```
 
 ---

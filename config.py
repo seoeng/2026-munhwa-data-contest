@@ -11,7 +11,7 @@ load_dotenv()
 # 하드코딩된 API 키를 제거하고 환경변수에서 가져옵니다.
 DEFAULT_PUBLIC_DATA_API_KEY = os.getenv("PUBLIC_DATA_API_KEY", "")
 
-BASE_DATA_DIR = "../streamlit/"
+BASE_DATA_DIR = "C:/Users/admin/Desktop/2026-munhwa-data-contest"
 PATH_H3_RISK = os.path.join(BASE_DATA_DIR, "h3_cultural_vulnerability_risk_score.csv")
 PATH_CARD_FD = os.path.join(BASE_DATA_DIR, "spatio_temporal_density_FD_age_adjusted.csv")
 PATH_APRIORI_RULES = os.path.join(BASE_DATA_DIR, "spatio_temporal_association_rules.csv")

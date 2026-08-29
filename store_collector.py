@@ -6,6 +6,10 @@ from difflib import SequenceMatcher
 import streamlit as st
 
 class StoreDataCollector:
+    def __init__(self, store_df=None):
+        # 기존 가맹점/비가맹점 데이터프레임 저장
+        self.store_df = store_df
+        
     def haversine_distance(lat1, lon1, lat2, lon2):
         R = 6371000
         phi1, phi2 = math.radians(lat1), math.radians(lat2)
